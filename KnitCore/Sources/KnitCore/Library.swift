@@ -206,9 +206,13 @@ public struct LibraryStore: Sendable {
         return added
     }
 
-    /// Moves one of a pattern's photos to the Trash.
+    /// Moves one of a pattern's photos to the Trash. An iPhone has no Trash, so there it's deleted.
     public func removePhoto(_ url: URL) throws {
+        #if os(macOS)
         try FileManager.default.trashItem(at: url, resultingItemURL: nil)
+        #else
+        try FileManager.default.removeItem(at: url)
+        #endif
     }
 
     public func load() throws -> LibraryIndex {

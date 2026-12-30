@@ -7,26 +7,8 @@ struct KnitView: View {
     let result: GradeResult
     @Binding var progress: KnittingProgress
 
-    struct Step: Identifiable {
-        var id: String
-        var section: String
-        var text: String
-        var heading: Bool
-    }
-
-    var steps: [Step] {
-        result.sections.flatMap { section in
-            section.lines.enumerated().map { i, line in
-                Step(
-                    id: KnittingProgress.key(section: section.title, line: i), section: section.title,
-                    text: line.hasPrefix("## ") ? String(line.dropFirst(3)) : line, heading: line.hasPrefix("## ")
-                )
-            }
-        }
-    }
-
     var body: some View {
-        let all = steps
+        let all = result.steps
         let todo = all.filter { !$0.heading }
         let doneCount = todo.filter { progress.done.contains($0.id) }.count
         let next = todo.first { !progress.done.contains($0.id) }
@@ -38,7 +20,7 @@ struct KnitView: View {
                 Divider()
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 2) {
-                        ForEach(result.sections.map(\.title).uniqued(), id: \.self) { title in
+                        ForEach(result.sectionTitles, id: \.self) { title in
                             Text(title.uppercased())
                                 .scaledFont(.headline)
                                 .padding(.top, 18)
@@ -59,7 +41,7 @@ struct KnitView: View {
     }
 
     @ViewBuilder
-    func row(_ step: Step, isNext: Bool) -> some View {
+    func row(_ step: KnittingStep, isNext: Bool) -> some View {
         if step.heading {
             Text(step.text).scaledFont(.subheadline, bold: true).padding(.top, 8)
         } else {
@@ -108,13 +90,5 @@ struct KnitView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-    }
-}
-
-extension Array where Element: Hashable {
-    /// The elements in order, without repeats.
-    func uniqued() -> [Element] {
-        var seen = Set<Element>()
-        return filter { seen.insert($0).inserted }
     }
 }

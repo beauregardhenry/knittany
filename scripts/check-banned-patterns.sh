@@ -10,7 +10,7 @@ set -euo pipefail
 
 PROJECT_ROOT="${0:A:h:h}"
 typeset -a SOURCE_DIRS
-SOURCE_DIRS=("$PROJECT_ROOT/App/Sources" "$PROJECT_ROOT/KnitCore/Sources/KnitCore" "$PROJECT_ROOT/KnitCore/Sources/KnitRender" "$PROJECT_ROOT/KnitCore/Sources/KnitImport")
+SOURCE_DIRS=("$PROJECT_ROOT/App/Sources" "$PROJECT_ROOT/App/Shared" "$PROJECT_ROOT/App/Mobile" "$PROJECT_ROOT/KnitCore/Sources/KnitCore" "$PROJECT_ROOT/KnitCore/Sources/KnitRender" "$PROJECT_ROOT/KnitCore/Sources/KnitImport")
 
 typeset -a findings
 findings=()

@@ -51,7 +51,7 @@ struct StitchBand: View {
                         // One leg of the V: a leaf leaning in towards the stitch's foot.
                         let leg = Path(ellipseIn: CGRect(x: -w * 0.17, y: -h * 0.5, width: w * 0.34, height: h))
                         let transform = CGAffineTransform(translationX: centre.x + side * w * 0.2, y: centre.y)
-                            .rotated(by: side * -0.55)
+                            .rotated(by: side * 0.55)
                         context.fill(leg.applying(transform), with: .color(colour))
                     }
                 }

@@ -1,4 +1,5 @@
-import AppKit
+import CoreGraphics
+import Foundation
 import KnitCore
 
 /// Draws a chart grid with row and stitch numbers and a legend.

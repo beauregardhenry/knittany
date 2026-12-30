@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "KnitCore",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "KnitCore", targets: ["KnitCore"]),
         .library(name: "KnitRender", targets: ["KnitRender"]),

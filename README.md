@@ -3,13 +3,14 @@
 A Mac app (Intel and Apple Silicon, macOS 15 Sequoia or later) that regrades
 knitting patterns to the wearer's measurements: between or beyond the
 published sizes, or with specific changes such as a longer body or wider hips.
+An iPhone and iPad app (iOS 18 or later) knits from the projects made on the Mac.
 
 ## Layout
 
 | Folder | What it is |
 |---|---|
 | `KnitCore/` | Swift package: `KnitCore` (the knitting maths and the library of people, patterns and projects), `KnitRender` (schematic and chart drawing, PDF export), `KnitImport` (reading pattern PDFs), the `knit` command-line tool, and the tests |
-| `App/` | The Mac app (SwiftUI). `project.yml` generates `Knittany.xcodeproj` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
+| `App/` | The apps (SwiftUI): `Sources/` is the Mac app, `Mobile/` the iPhone and iPad app, `Shared/` is in both. `project.yml` generates `Knittany.xcodeproj` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) |
 | `Patterns/` | Encoded patterns. **Not in git** (see below) |
 
 ## How regrading works
@@ -127,7 +128,11 @@ cd KnitCore && swift run knit read ../Patterns/dipped-arms.pdf --pattern /tmp/di
 cd App && xcodegen generate && xcodebuild -project Knittany.xcodeproj -scheme Knittany -configuration Release -destination 'generic/platform=macOS' -derivedDataPath ../build/DerivedData build
 ```
 
-The app is ad-hoc signed for now. Once the Apple Developer account is set up,
+```bash
+cd App && xcodebuild -project Knittany.xcodeproj -scheme KnittanyMobile -destination 'generic/platform=iOS Simulator' -derivedDataPath ../build/DerivedData CODE_SIGNING_ALLOWED=NO build
+```
+
+The Mac app is ad-hoc signed for now. Once the Apple Developer account is set up,
 `scripts/release.sh` builds, signs with Developer ID, notarizes and staples
 the app (the one-time setup is at the top of the script).
 
@@ -160,6 +165,7 @@ skipped on CI, so CI's coverage is a little lower than a local run's.
 
 4. **Text size**: Knittany > Settings, or View > Bigger Text (⌘=) and Smaller Text (⌘−), makes the text Large or Extra Large throughout the app, in Knit mode and in exported PDFs.
 5. **Knit**: switch the project to Knit for a checklist of every step, with the next step highlighted and a row counter (`-` and `=` keys). Progress is saved with the project.
+6. **Knit from an iPhone or iPad**: with the project open on the Mac, choose **Send to iPhone** > **AirDrop…** and accept the file on the device; Knittany opens it with the checklist, row counter, charts, notes and photos. (**Save Project File…** makes a `.knittany` file to move some other way.) The file holds the pattern, its original PDF and the wearer's measurements, so send it only to your own devices. Sending a project again updates its pattern and keeps the ticks, row count and notes made on the device. Progress doesn't come back to the Mac yet.
 
 Everything is kept as plain files in `~/Library/Application Support/Knittany/` (backed up by Time Machine). Deleted patterns go to the Trash.
 
@@ -180,3 +186,4 @@ holds a made-up pattern that is safe to publish.
 6. Signing and notarization
 7. Bottom-up and seamed sweaters
 8. ✅ New patterns from the knitter's design choices (top-down raglan and round yoke); more constructions later
+9. iPhone and iPad: ✅ knit from a project sent by the Mac; then linked counters, then iCloud sync

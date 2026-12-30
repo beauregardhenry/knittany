@@ -72,6 +72,16 @@ struct ProjectView: View {
                 .help("Pattern shows the regraded pattern as it prints; Knit is a checklist with a row counter")
             }
             ToolbarItem {
+                Menu("Send to iPhone", systemImage: "iphone.and.arrow.forward") {
+                    Button("AirDrop…", systemImage: "dot.radiowaves.left.and.right") { model.airDrop(project.id) }
+                    Button("Save Project File…", systemImage: "square.and.arrow.down") { model.saveProjectFile(project.id) }
+                }
+                // The iPhone app tells people to look for these words.
+                .labelStyle(.titleAndIcon)
+                .disabled(output == nil)
+                .help("Send this project to Knittany on an iPhone or iPad, to knit from there")
+            }
+            ToolbarItem {
                 Button("Export PDF…", systemImage: "square.and.arrow.up") { exporting = true }
                     .disabled(output == nil)
             }

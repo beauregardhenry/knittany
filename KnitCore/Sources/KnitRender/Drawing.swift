@@ -1,4 +1,8 @@
+#if canImport(AppKit)
 import AppKit
+#else
+import UIKit
+#endif
 import CoreText
 import KnitCore
 
@@ -14,7 +18,7 @@ enum Ink {
     /// Multiplies every text size while a large-print PDF is being drawn.
     @TaskLocal static var textScale: CGFloat = 1
 
-    static func font(_ size: CGFloat, bold: Bool = false) -> NSFont {
+    static func font(_ size: CGFloat, bold: Bool = false) -> PlatformFont {
         bold ? .boldSystemFont(ofSize: size * textScale) : .systemFont(ofSize: size * textScale)
     }
 
@@ -38,7 +42,7 @@ enum Ink {
     ) -> CGRect {
         let attrs: [NSAttributedString.Key: Any] = [
             .font: font(size, bold: bold),
-            .foregroundColor: NSColor(cgColor: color) ?? .black,
+            .foregroundColor: color.platform,
         ]
         let line = CTLineCreateWithAttributedString(NSAttributedString(string: string, attributes: attrs))
         let bounds = CTLineGetBoundsWithOptions(line, [])

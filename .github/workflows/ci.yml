@@ -38,6 +38,11 @@ jobs:
         run: ./scripts/build-app.sh
       - name: Verify the application bundle
         run: ./scripts/verify-release.sh dist/Knittany.app
+      - name: Build the iPhone and iPad app
+        run: >-
+          xcodebuild -project App/Knittany.xcodeproj -scheme KnittanyMobile
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO build -quiet
 
   intel-tests:
     name: Swift tests on Intel
