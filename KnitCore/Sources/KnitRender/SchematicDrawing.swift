@@ -1,4 +1,5 @@
-import AppKit
+import CoreGraphics
+import Foundation
 import KnitCore
 
 /// A front-view schematic of a top-down sweater, drawn to the regraded

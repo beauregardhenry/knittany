@@ -4,6 +4,7 @@ options:
   bundleIdPrefix: com.beauregardhenry
   deploymentTarget:
     macOS: "15.0"
+    iOS: "18.0"
   createIntermediateGroups: true
 packages:
   KnitCore:
@@ -12,7 +13,7 @@ targets:
   Knittany:
     type: application
     platform: macOS
-    sources: [Sources]
+    sources: [Sources, Shared]
     info:
       path: Info.plist
       properties:
@@ -22,6 +23,13 @@ targets:
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
             LSItemContentTypes: [com.adobe.pdf]
+        UTExportedTypeDeclarations: &projectType
+          # Matches KnitCore's ProjectFile.
+          - UTTypeIdentifier: com.beauregardhenry.knittany.project
+            UTTypeDescription: Knittany project
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [knittany]
     dependencies:
       - package: KnitCore
         product: KnitCore
@@ -53,3 +61,47 @@ targets:
           # Universal: Intel and Apple Silicon.
           ARCHS: "$(ARCHS_STANDARD)"
           ONLY_ACTIVE_ARCH: NO
+
+  # The iPhone and iPad app: knits from projects sent by the Mac app.
+  KnittanyMobile:
+    type: application
+    platform: iOS
+    sources: [Mobile, Shared]
+    info:
+      path: Mobile/Info.plist
+      properties:
+        CFBundleDisplayName: Knittany
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: &orientations
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad: *orientations
+        LSSupportsOpeningDocumentsInPlace: false
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Knittany project
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.beauregardhenry.knittany.project]
+        UTExportedTypeDeclarations: *projectType
+    dependencies:
+      - package: KnitCore
+        product: KnitCore
+      - package: KnitCore
+        product: KnitRender
+    settings:
+      base:
+        # The same identifier as the Mac app, so the App Store can treat them as one app.
+        PRODUCT_BUNDLE_IDENTIFIER: com.beauregardhenry.knittany
+        PRODUCT_NAME: Knittany
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Automatic

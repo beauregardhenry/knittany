@@ -3,7 +3,10 @@
 //
 //   swift App/Icon/make_icon.swift App/Sources/Assets.xcassets/AppIcon.appiconset
 //
-// Writes every size macOS needs plus Contents.json.
+// Writes every size macOS needs plus Contents.json. With --ios, writes the one
+// full-bleed square iPhone and iPad need (iOS rounds the corners itself):
+//
+//   swift App/Icon/make_icon.swift --ios App/Mobile/Assets.xcassets/AppIcon.appiconset
 
 import AppKit
 
@@ -47,11 +50,11 @@ func legPath() -> CGPath {
     return p
 }
 
-func draw(size: Int) -> Data {
+func draw(size: Int, fullBleed: Bool = false) -> Data {
     let px = CGFloat(size)
     let ctx = CGContext(
         data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
-        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: (fullBleed ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue
     )!
     // Work in a 1024 canvas with y down, like the design sketches.
     ctx.scaleBy(x: px / 1024, y: px / 1024)
@@ -59,8 +62,8 @@ func draw(size: Int) -> Data {
     ctx.scaleBy(x: 1, y: -1)
 
     // The macOS icon shape: an 824 pt rounded square with a soft shadow.
-    let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
-    let shape = CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
+    let tile = fullBleed ? CGRect(x: 0, y: 0, width: 1024, height: 1024) : CGRect(x: 100, y: 100, width: 824, height: 824)
+    let shape = fullBleed ? CGPath(rect: tile, transform: nil) : CGPath(roundedRect: tile, cornerWidth: 185, cornerHeight: 185, transform: nil)
     ctx.saveGState()
     ctx.setShadow(offset: CGSize(width: 0, height: -8), blur: 18, color: CGColor(gray: 0, alpha: 0.28))
     ctx.addPath(shape)
@@ -79,6 +82,13 @@ func draw(size: Int) -> Data {
     )!
     ctx.drawLinearGradient(lift, start: CGPoint(x: 512, y: 100), end: CGPoint(x: 512, y: 600), options: [])
     ctx.restoreGState()
+
+    if fullBleed {
+        // The swatch fills as much of the full square as it does of the Mac's tile.
+        ctx.translateBy(x: 512, y: 512)
+        ctx.scaleBy(x: 1024 / 824, y: 1024 / 824)
+        ctx.translateBy(x: -512, y: -512)
+    }
 
     // The swatch. Each leg leans out from the stitch's centre so the two
     // points meet at the bottom of the V.
@@ -111,10 +121,15 @@ func draw(size: Int) -> Data {
     return rep.representation(using: .png, properties: [:])!
 }
 
-let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "AppIcon.appiconset")
+let ios = CommandLine.arguments.contains("--ios")
+let out = URL(fileURLWithPath: CommandLine.arguments.dropFirst().first { $0 != "--ios" } ?? "AppIcon.appiconset")
 try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 var images: [[String: String]] = []
-for points in [16, 32, 128, 256, 512] {
+if ios {
+    try draw(size: 1024, fullBleed: true).write(to: out.appendingPathComponent("icon_1024.png"))
+    images.append(["idiom": "universal", "platform": "ios", "size": "1024x1024", "filename": "icon_1024.png"])
+}
+for points in ios ? [] : [16, 32, 128, 256, 512] {
     for scale in [1, 2] {
         let name = "icon_\(points)x\(points)\(scale == 2 ? "@2x" : "").png"
         try draw(size: points * scale).write(to: out.appendingPathComponent(name))

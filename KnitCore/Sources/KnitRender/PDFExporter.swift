@@ -1,4 +1,8 @@
+#if canImport(AppKit)
 import AppKit
+#else
+import UIKit
+#endif
 import CoreText
 import KnitCore
 import PDFKit
@@ -13,12 +17,18 @@ public enum PDFExporter {
         public var sourcePDF: URL?
         /// 1 for the standard size; more for large print.
         public var textScale: CGFloat
+        /// Leaves out the summary and written instructions, for looking at a chart while knitting.
+        public var chartsOnly: Bool
 
-        public init(pageSize: CGSize = PDFExporter.defaultPageSize, personName: String? = nil, sourcePDF: URL? = nil, textScale: CGFloat = 1) {
+        public init(
+            pageSize: CGSize = PDFExporter.defaultPageSize, personName: String? = nil, sourcePDF: URL? = nil,
+            textScale: CGFloat = 1, chartsOnly: Bool = false
+        ) {
             self.pageSize = pageSize
             self.personName = personName
             self.sourcePDF = sourcePDF
             self.textScale = textScale
+            self.chartsOnly = chartsOnly
         }
     }
 
@@ -35,6 +45,11 @@ public enum PDFExporter {
         }
     }
 
+    /// Whether there's a schematic, chart or original page to show with `chartsOnly`.
+    public static func hasCharts(_ result: GradeResult, sourcePDF: URL?) -> Bool {
+        SchematicDrawing.fits(result.pattern) || !result.charts.isEmpty || (!result.sourcePages.isEmpty && sourcePDF != nil)
+    }
+
     static func draw(_ result: GradeResult, plan: FitPlan, options: Options) throws -> Data {
         let data = NSMutableData()
         var mediaBox = CGRect(origin: .zero, size: options.pageSize)
@@ -46,7 +61,7 @@ public enum PDFExporter {
         else { throw PatternError("couldn't create the PDF") }
 
         var writer = PageWriter(ctx: ctx, size: options.pageSize, footer: footer(result, options))
-        writer.flow(summary(result, plan: plan, options: options))
+        if !options.chartsOnly { writer.flow(summary(result, plan: plan, options: options)) }
 
         if SchematicDrawing.fits(result.pattern) {
             writer.newPage()
@@ -60,8 +75,10 @@ public enum PDFExporter {
             }
         }
 
-        writer.newPage()
-        writer.flow(instructions(result))
+        if !options.chartsOnly {
+            writer.newPage()
+            writer.flow(instructions(result))
+        }
 
         for chart in result.charts {
             writer.newPage()
@@ -74,8 +91,11 @@ public enum PDFExporter {
         ctx.closePDF()
 
         guard !result.sourcePages.isEmpty, let url = options.sourcePDF,
-              let source = PDFDocument(url: url), let out = PDFDocument(data: data as Data)
+              let source = PDFDocument(url: url)
         else { return data as Data }
+        // With only original pages to show, nothing has been drawn yet.
+        let out = writer.pageNumber > 0 ? PDFDocument(data: data as Data) : PDFDocument()
+        guard let out else { return data as Data }
         for ref in result.sourcePages where ref.page >= 1 && ref.page <= source.pageCount {
             guard let page = source.page(at: ref.page - 1)?.copy() as? PDFPage else { continue }
             out.insert(page, at: out.pageCount)
@@ -93,8 +113,8 @@ public enum PDFExporter {
 
     // MARK: Text
 
-    static var body: NSFont { Ink.font(10) }
-    static var bold: NSFont { Ink.font(10, bold: true) }
+    static var body: PlatformFont { Ink.font(10) }
+    static var bold: PlatformFont { Ink.font(10, bold: true) }
 
     static func paragraph(spacingBefore: CGFloat = 0, after: CGFloat = 4, indent: CGFloat = 0, tabs: [CGFloat] = []) -> NSParagraphStyle {
         let p = NSMutableParagraphStyle()
@@ -107,7 +127,7 @@ public enum PDFExporter {
         return p
     }
 
-    static func line(_ text: String, font: NSFont = body, color: NSColor = .black, style: NSParagraphStyle = paragraph()) -> NSAttributedString {
+    static func line(_ text: String, font: PlatformFont = body, color: PlatformColor = .black, style: NSParagraphStyle = paragraph()) -> NSAttributedString {
         NSAttributedString(string: text + "\n", attributes: [.font: font, .foregroundColor: color, .paragraphStyle: style])
     }
 
@@ -164,7 +184,7 @@ public enum PDFExporter {
             if !details.isEmpty {
                 value.deleteCharacters(in: NSRange(location: value.length - 1, length: 1))
                 value.append(NSAttributedString(string: "   (" + details.joined(separator: "; ") + ")\n", attributes: [
-                    .font: Ink.font(10), .foregroundColor: NSColor.darkGray,
+                    .font: Ink.font(10), .foregroundColor: PlatformColor.darkGray,
                     .paragraphStyle: paragraph(after: 5, indent: 18, tabs: [18]),
                 ]))
             }
@@ -174,7 +194,7 @@ public enum PDFExporter {
         if !r.warnings.isEmpty {
             s.append(heading("Check before knitting"))
             for w in r.warnings {
-                s.append(line("• " + w, color: NSColor(cgColor: Ink.accent) ?? .red, style: paragraph(after: 3, indent: 10)))
+                s.append(line("• " + w, color: Ink.accent.platform, style: paragraph(after: 3, indent: 10)))
             }
         }
         return s

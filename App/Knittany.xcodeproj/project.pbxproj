@@ -8,34 +8,55 @@
 
 /* Begin PBXBuildFile section */
 		126FE94CC8D257498A559B7D /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = A862BE2348B476A577EE99C2 /* Keychain.swift */; };
+		1C7160837845DDA877278398 /* KnitRender in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4110DACE5D103C57E84E02 /* KnitRender */; };
+		296817AECE7EAF2C17726C3F /* ProjectScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7145CCDE03715B9CFF272B8D /* ProjectScreen.swift */; };
 		2B0911EB800606959254A033 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29FE794D5D71B083A91E380 /* WelcomeView.swift */; };
 		2BB10C9DE911B622329D9C9F /* Fields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6D0FFF0EDAF2B5E809C016 /* Fields.swift */; };
 		2CF7BEB8A6D6E842105BA8F8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 80637F163EB7F2CC4245A741 /* Assets.xcassets */; };
 		2D0E4E04CB9B1135012310AE /* ImportReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8869F8C072E97ED1F343DFA /* ImportReviewView.swift */; };
+		2E9820031974CC267BF8D12D /* NotesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86E11989ADFD67DDD5D5C73D /* NotesScreen.swift */; };
 		39D93BE893A36284910DD585 /* KnitCore in Frameworks */ = {isa = PBXBuildFile; productRef = 29492472C08F459C8D6E48B4 /* KnitCore */; };
+		3E4112BCC2ACD1E87C693233 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFF69550E8528F58CB41E46 /* Theme.swift */; };
+		42FB9647A6E370DD6F24E55B /* MobileModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 214FC095D74842A6D943BE71 /* MobileModel.swift */; };
+		43DC329E51AEC072D7218EC1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 588F6307C81A9C3C0B12A2FA /* Assets.xcassets */; };
+		450F664424E361BF33A28F40 /* PDFScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E457F23B246705BA4E2007 /* PDFScreen.swift */; };
+		45AFD83E86CC9B6CA303A689 /* ProjectList.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9E22CDE773C8E7565AE2121 /* ProjectList.swift */; };
 		582FBAD070162DDE1AACB395 /* PatternView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA09324A3B84EF663D1D1C99 /* PatternView.swift */; };
 		5C0F02AC50F1962EDCB8DC8C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D12A13B09897DF6855D54047 /* RootView.swift */; };
+		5F1BBAE61CC0CC8AE0794665 /* KnittanyMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0702C7DBAF2C328A1474D6 /* KnittanyMobileApp.swift */; };
 		6A933C3BB447293182B462AD /* LibraryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F571E39346D8C1BBCFBC903B /* LibraryModel.swift */; };
 		6C9EE5F63825FB5B44590A8F /* KnitImport in Frameworks */ = {isa = PBXBuildFile; productRef = 858C4190EAEEAF687EC8179C /* KnitImport */; };
 		814585CFEB9FA5796FC00924 /* TextSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED47F9CE10A4CAA89131E91 /* TextSize.swift */; };
+		A5EC941CD7BECEAFE12789F3 /* SendProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 378D34F3227C5BC8E60CED44 /* SendProject.swift */; };
 		AA56D041B202375F52806BC1 /* ProjectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76904FB20AC8D5A93255CAD4 /* ProjectView.swift */; };
-		ADBC42925C28E874EE233124 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFBA552CFC317590689F9E96 /* Theme.swift */; };
 		BD80E7448E90B9E8EABBCDE5 /* KnitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9016B8410616B67EAC30FD5D /* KnitView.swift */; };
+		BE023B2E4BE9B13A398A32B9 /* KnitCore in Frameworks */ = {isa = PBXBuildFile; productRef = A7E84FF0A208AF8178F99554 /* KnitCore */; };
 		C6FFD5D9C7DA9AA35671C24D /* KnittanyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510D3FB95CF04A6C616027A6 /* KnittanyApp.swift */; };
 		CEBAFF0C1A7C3B6CE0F2FB93 /* DesignView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01BB25B981F08A75B5B88A46 /* DesignView.swift */; };
 		E5FDB4B15A30EB6ADFE918BE /* PDFImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44D238A8D2339E4ED98A2092 /* PDFImport.swift */; };
 		E764A09BFA2D49224F163C05 /* PersonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F40B9A04C4FD56D2400CB0 /* PersonView.swift */; };
+		F80314AA6B11276A44BB44C7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCFF69550E8528F58CB41E46 /* Theme.swift */; };
 		FB7CBBA50CF8BD94B80F28B2 /* KnitRender in Frameworks */ = {isa = PBXBuildFile; productRef = 45ACCE774C1E696B16BF6167 /* KnitRender */; };
 		FBA13A9F56D3CF23EDBBCA86 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D086A4348951C5C964A074 /* SettingsView.swift */; };
+		FF3AD70C2C237F9C6E950757 /* KnitScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0935736973A1792D57FADCEE /* KnitScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		01BB25B981F08A75B5B88A46 /* DesignView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignView.swift; sourceTree = "<group>"; };
+		0935736973A1792D57FADCEE /* KnitScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnitScreen.swift; sourceTree = "<group>"; };
+		18E457F23B246705BA4E2007 /* PDFScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFScreen.swift; sourceTree = "<group>"; };
+		214FC095D74842A6D943BE71 /* MobileModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileModel.swift; sourceTree = "<group>"; };
+		378D34F3227C5BC8E60CED44 /* SendProject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendProject.swift; sourceTree = "<group>"; };
+		3D0702C7DBAF2C328A1474D6 /* KnittanyMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnittanyMobileApp.swift; sourceTree = "<group>"; };
 		44D238A8D2339E4ED98A2092 /* PDFImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFImport.swift; sourceTree = "<group>"; };
+		461C1B47B4131E02BB789CA4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		510D3FB95CF04A6C616027A6 /* KnittanyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnittanyApp.swift; sourceTree = "<group>"; };
+		588F6307C81A9C3C0B12A2FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		61ED9AD31B894CA81D1B7601 /* KnitCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KnitCore; path = ../KnitCore; sourceTree = SOURCE_ROOT; };
+		7145CCDE03715B9CFF272B8D /* ProjectScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectScreen.swift; sourceTree = "<group>"; };
 		76904FB20AC8D5A93255CAD4 /* ProjectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectView.swift; sourceTree = "<group>"; };
 		80637F163EB7F2CC4245A741 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		86E11989ADFD67DDD5D5C73D /* NotesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesScreen.swift; sourceTree = "<group>"; };
 		88D086A4348951C5C964A074 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		9016B8410616B67EAC30FD5D /* KnitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnitView.swift; sourceTree = "<group>"; };
 		96F40B9A04C4FD56D2400CB0 /* PersonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonView.swift; sourceTree = "<group>"; };
@@ -43,15 +64,26 @@
 		A862BE2348B476A577EE99C2 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		AA09324A3B84EF663D1D1C99 /* PatternView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternView.swift; sourceTree = "<group>"; };
 		AED47F9CE10A4CAA89131E91 /* TextSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextSize.swift; sourceTree = "<group>"; };
-		AFBA552CFC317590689F9E96 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		B29FE794D5D71B083A91E380 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		CA60A4C1F0F827D3EB5E7D97 /* Knittany.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Knittany.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D12A13B09897DF6855D54047 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		DCFF69550E8528F58CB41E46 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		E45919660BF1F0A605785508 /* KnittanyMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KnittanyMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F571E39346D8C1BBCFBC903B /* LibraryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryModel.swift; sourceTree = "<group>"; };
 		F8869F8C072E97ED1F343DFA /* ImportReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportReviewView.swift; sourceTree = "<group>"; };
+		F9E22CDE773C8E7565AE2121 /* ProjectList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectList.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		2524C62193DE3840C5421365 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BE023B2E4BE9B13A398A32B9 /* KnitCore in Frameworks */,
+				1C7160837845DDA877278398 /* KnitRender in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BEA41F125F2D7A925FBE0E83 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -81,18 +113,35 @@
 				96F40B9A04C4FD56D2400CB0 /* PersonView.swift */,
 				76904FB20AC8D5A93255CAD4 /* ProjectView.swift */,
 				D12A13B09897DF6855D54047 /* RootView.swift */,
+				378D34F3227C5BC8E60CED44 /* SendProject.swift */,
 				88D086A4348951C5C964A074 /* SettingsView.swift */,
 				AED47F9CE10A4CAA89131E91 /* TextSize.swift */,
-				AFBA552CFC317590689F9E96 /* Theme.swift */,
 				B29FE794D5D71B083A91E380 /* WelcomeView.swift */,
 			);
 			path = Sources;
+			sourceTree = "<group>";
+		};
+		124AB6547DEDC34BEC132DED /* Mobile */ = {
+			isa = PBXGroup;
+			children = (
+				588F6307C81A9C3C0B12A2FA /* Assets.xcassets */,
+				461C1B47B4131E02BB789CA4 /* Info.plist */,
+				0935736973A1792D57FADCEE /* KnitScreen.swift */,
+				3D0702C7DBAF2C328A1474D6 /* KnittanyMobileApp.swift */,
+				214FC095D74842A6D943BE71 /* MobileModel.swift */,
+				86E11989ADFD67DDD5D5C73D /* NotesScreen.swift */,
+				18E457F23B246705BA4E2007 /* PDFScreen.swift */,
+				F9E22CDE773C8E7565AE2121 /* ProjectList.swift */,
+				7145CCDE03715B9CFF272B8D /* ProjectScreen.swift */,
+			);
+			path = Mobile;
 			sourceTree = "<group>";
 		};
 		51589A449341078C956F1B91 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				CA60A4C1F0F827D3EB5E7D97 /* Knittany.app */,
+				E45919660BF1F0A605785508 /* KnittanyMobile.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -100,7 +149,9 @@
 		8A98C9E7CCC6006045288AD0 = {
 			isa = PBXGroup;
 			children = (
+				124AB6547DEDC34BEC132DED /* Mobile */,
 				9D80BECC52E41CCAFAD211EE /* Packages */,
+				A4BEFA66FF4FB2C93436C6D8 /* Shared */,
 				04E1BB83E0C28F110F06E85E /* Sources */,
 				51589A449341078C956F1B91 /* Products */,
 			);
@@ -112,6 +163,14 @@
 				61ED9AD31B894CA81D1B7601 /* KnitCore */,
 			);
 			name = Packages;
+			sourceTree = "<group>";
+		};
+		A4BEFA66FF4FB2C93436C6D8 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				DCFF69550E8528F58CB41E46 /* Theme.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -139,6 +198,27 @@
 			productReference = CA60A4C1F0F827D3EB5E7D97 /* Knittany.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B5CD4D1079B3C79BB6E9EAAB /* KnittanyMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94F37BEE7E2C3334E65C3287 /* Build configuration list for PBXNativeTarget "KnittanyMobile" */;
+			buildPhases = (
+				438724CE181B57DCB727F3AE /* Sources */,
+				662611FDFF51A623DF282916 /* Resources */,
+				2524C62193DE3840C5421365 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KnittanyMobile;
+			packageProductDependencies = (
+				A7E84FF0A208AF8178F99554 /* KnitCore */,
+				5A4110DACE5D103C57E84E02 /* KnitRender */,
+			);
+			productName = KnittanyMobile;
+			productReference = E45919660BF1F0A605785508 /* KnittanyMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -150,6 +230,9 @@
 				TargetAttributes = {
 					88CEB12279FC9BF39FC6436A = {
 						ProvisioningStyle = Manual;
+					};
+					B5CD4D1079B3C79BB6E9EAAB = {
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -171,11 +254,20 @@
 			projectRoot = "";
 			targets = (
 				88CEB12279FC9BF39FC6436A /* Knittany */,
+				B5CD4D1079B3C79BB6E9EAAB /* KnittanyMobile */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		662611FDFF51A623DF282916 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43DC329E51AEC072D7218EC1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EBCD448D4FDCF59EDF203E01 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -187,6 +279,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		438724CE181B57DCB727F3AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF3AD70C2C237F9C6E950757 /* KnitScreen.swift in Sources */,
+				5F1BBAE61CC0CC8AE0794665 /* KnittanyMobileApp.swift in Sources */,
+				42FB9647A6E370DD6F24E55B /* MobileModel.swift in Sources */,
+				2E9820031974CC267BF8D12D /* NotesScreen.swift in Sources */,
+				450F664424E361BF33A28F40 /* PDFScreen.swift in Sources */,
+				45AFD83E86CC9B6CA303A689 /* ProjectList.swift in Sources */,
+				296817AECE7EAF2C17726C3F /* ProjectScreen.swift in Sources */,
+				3E4112BCC2ACD1E87C693233 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D5F44672FBB1F87ED6866B31 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -203,9 +310,10 @@
 				E764A09BFA2D49224F163C05 /* PersonView.swift in Sources */,
 				AA56D041B202375F52806BC1 /* ProjectView.swift in Sources */,
 				5C0F02AC50F1962EDCB8DC8C /* RootView.swift in Sources */,
+				A5EC941CD7BECEAFE12789F3 /* SendProject.swift in Sources */,
 				FBA13A9F56D3CF23EDBBCA86 /* SettingsView.swift in Sources */,
 				814585CFEB9FA5796FC00924 /* TextSize.swift in Sources */,
-				ADBC42925C28E874EE233124 /* Theme.swift in Sources */,
+				F80314AA6B11276A44BB44C7 /* Theme.swift in Sources */,
 				2B0911EB800606959254A033 /* WelcomeView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -213,6 +321,28 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		1DD49C0F2C396EB16CF15259 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Mobile/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beauregardhenry.knittany;
+				PRODUCT_NAME = Knittany;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		35C0D9F482F9E9D925D5F794 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -264,12 +394,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -332,6 +462,28 @@
 			};
 			name = Debug;
 		};
+		77FEF9A681C66C78F7DAD077 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Mobile/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beauregardhenry.knittany;
+				PRODUCT_NAME = Knittany;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		A273832E816A2B9695096E65 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -377,11 +529,11 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -396,6 +548,15 @@
 			buildConfigurations = (
 				728B477D3140F92D147C0648 /* Debug */,
 				406C1CA7F4D90415913A4BCF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		94F37BEE7E2C3334E65C3287 /* Build configuration list for PBXNativeTarget "KnittanyMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DD49C0F2C396EB16CF15259 /* Debug */,
+				77FEF9A681C66C78F7DAD077 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -427,9 +588,17 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = KnitRender;
 		};
+		5A4110DACE5D103C57E84E02 /* KnitRender */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KnitRender;
+		};
 		858C4190EAEEAF687EC8179C /* KnitImport */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = KnitImport;
+		};
+		A7E84FF0A208AF8178F99554 /* KnitCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KnitCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

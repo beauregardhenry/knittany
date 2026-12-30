@@ -33,5 +33,25 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Knittany project</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.beauregardhenry.knittany.project</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>knittany</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>
